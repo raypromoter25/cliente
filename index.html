@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Briefing Agro & Pet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    p.sub {
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .card h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: #22c55e;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Ficha de Informações</h1>
+    <p class="sub">Leva menos de 3 minutos para preencher</p>
+
+    <div class="card">
+      <h2>🏪 Dados da Loja</h2>
+      <input id="loja" type="text" placeholder="Nome da loja">
+      <input id="whats" type="text" placeholder="WhatsApp da loja">
+      <input id="insta" type="text" placeholder="Instagram (opcional)">
+    </div>
+
+    <div class="card">
+      <h2>🐾 O que sua loja oferece?</h2>
+      <div class="options">
+        <label><input type="checkbox" value="Rações"> Rações</label>
+        <label><input type="checkbox" value="Banho e Tosa"> Banho & Tosa</label>
+        <label><input type="checkbox" value="Petiscos"> Petiscos</label>
+        <label><input type="checkbox" value="Tapetes Higiênicos"> Tapetes Higiênicos</label>
+        <label><input type="checkbox" value="Produtos de Higiene"> Produtos de Higiene</label>
+        <label><input type="checkbox" value="Linha Agro"> Linha Agro</label>
+        <label><input type="checkbox" value="Entrega"> Entrega</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⭐ Diferenciais</h2>
+      <div class="options">
+        <label><input type="checkbox" value="Preço acessível"> Preço acessível</label>
+        <label><input type="checkbox" value="Qualidade"> Qualidade</label>
+        <label><input type="checkbox" value="Atendimento"> Atendimento</label>
+        <label><input type="checkbox" value="Entrega rápida"> Entrega rápida</label>
+      </div>
+    </div>
+
+    <button onclick="enviar()">Concluir e enviar</button>
+  </div>
+
+  <script>
+    function enviar() {
+      const loja = document.getElementById('loja').value;
+      const whats = document.getElementById('whats').value;
+      const insta = document.getElementById('insta').value;
+
+      let servicos = [];
+      document.querySelectorAll('.options input:checked').forEach(el => {
+        servicos.push(el.value);
+      });
+
+      let texto = `*Ficha de Informações*\n\n`;
+      texto += `🏪 Loja: ${loja}\n`;
+      texto += `📞 WhatsApp: ${whats}\n`;
+      texto += `📸 Instagram: ${insta}\n\n`;
+      texto += `📦 Serviços/Produtos:\n- ${servicos.join('\n- ')}`;
+
+      const numero = '5548998847850';
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
